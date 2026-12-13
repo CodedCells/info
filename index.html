@@ -128,17 +128,28 @@
 </div>
 </body>
 <script>
-function showHighQuality(e) {
-	if (e.complete && e.naturalWidth !== 0) {
-		e.style.opacity = '1';
-		e.parentElement.style.filter = 'blur(0)';
+const hqImage = document.getElementById("bannerimage");
+const box = hqImage.parentElement;
+const start = performance.now();
+
+function showHighQuality(instant) {
+	if (instant) {
+		hqImage.style.transition = "none";
+		box.style.transition = "none";
 	}
+	hqImage.style.opacity = "1";
+	box.style.filter = "blur(0)";
+	clearTimeout(webFuckUp);
 }
 
-const highQualityImage = document.getElementById("bannerimage")
-document.addEventListener("DOMContentLoaded", function() {
-    highQualityImage.onload = () => {showHighQuality(highQualityImage)}
-});
-const webFuckUp = setTimeout(function() {showHighQuality(highQualityImage)}, 5000)
+const webFuckUp = setTimeout(() => showHighQuality(false), 5000);
+
+if (hqImage.complete && hqImage.naturalWidth !== 0) {// loaded, no fade
+	showHighQuality(true);
+} else {
+	hqImage.addEventListener("load", () => {// cached, no fade
+		showHighQuality(performance.now() - start < 100);
+	}, { once: true });
+}
 </script>
 </html>
