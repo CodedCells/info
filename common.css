@@ -12,6 +12,7 @@ body {
 	overflow: hidden;
 	justify-content: center; /* Horizontal centering (optional) */
 	align-items: center;     /* Vertical centering */
+	border-radius: 0 0 2em 2em;
 }
 
 .fuckcssblurring {
@@ -91,6 +92,7 @@ body {
 
 .avatar img {
 	display: block;
+	border-radius: 25%;
 	width: 150px;
 	height: 150px;
 }
