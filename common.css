@@ -99,8 +99,9 @@ body, * {
 	border-radius: 25%;
 	width: 150px;
 	height: 150px;
-	filter: drop-shadow(0 0 4px #000);
+	filter: drop-shadow(0 0 0 #000);
 	transition: filter 0.25s ease;
+	z-index: -1;
 }
 
 .avatar:hover img {
