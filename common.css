@@ -1,12 +1,27 @@
+:root {
+		--confident-safe-bg: lightgray;
+	}
+
 body {
-	max-width: 69em; /* nice */
-	margin: 0 auto;
-	padding: 0 1em;
-	background: lightgray;
+	margin: 0 0 4em 0;
+	background: #DD8D40;
+	background: linear-gradient(11deg, rgba(221, 141, 64, 1) 23%, rgba(230, 175, 64, 1) 89%);
+	background-attachment: fixed;
 	font-family: Roboto, sans-serif;
 }
+
 body, * {
 	color: #060900;
+}
+
+#bodycol {
+	max-width: 69em; /* nice */
+	min-height: max(30vh, 20em);
+	margin: 0 auto;
+	filter: drop-shadow(0 0 2em var(--confident-safe-bg));
+	display: flex;
+	flex-direction: column;
+	gap: 0.69em;
 }
 
 #bannerbox {
@@ -16,7 +31,6 @@ body, * {
 	overflow: hidden;
 	justify-content: center; /* Horizontal centering (optional) */
 	align-items: center;     /* Vertical centering */
-	border-radius: 0 0 2em 2em;
 }
 
 .fuckcssblurring {
@@ -34,6 +48,17 @@ body, * {
 	transition: filter 0.3s ease-out;
 }
 
+.pretty-sections {
+	background: var(--confident-safe-bg);
+	padding-top: 1.5em;
+	padding-bottom: 1.5em;
+}
+
+.pretty-sections:last-child {
+	padding-bottom: 2em;
+	border-radius: 0 0 2em 2em;
+}
+
 #bannerimage {
 	position: absolute;
 	top: 0;
@@ -45,7 +70,8 @@ body, * {
 }
 
 .textzone {
-	padding: 1.5em 3em 0 3em;
+	padding-left: 3em;
+	padding-right: 3em;
 }
 
 .textzone h1 {
@@ -93,6 +119,7 @@ body, * {
 	font-size: 1.5em;
 	font-style: italic;
 	transition: color 0.25s ease;
+	z-index: 1;
 }
 
 .avatar img {
@@ -103,12 +130,12 @@ body, * {
 	height: 150px;
 	filter: drop-shadow(0 0 0 #000);
 	transition: filter 0.25s ease;
-	z-index: -1;
 }
 
 .avatar:hover img {
 	filter: drop-shadow(0 0 4px #6969ff);
 }
+
 a:hover, .avatar:hover * {
 	color: #6969ff;
 }
@@ -120,9 +147,14 @@ a:hover, .avatar:hover * {
 }
 
 @media (prefers-color-scheme: dark) {
-	body {
-		background-color: #000;
+	:root {
+		--confident-safe-bg: #000;
 	}
+	
+	#bodycol {
+		filter: drop-shadow(0 0 2em var(--confident-safe-bg));
+	}
+	
 	body, * {
 		color: lightgray;
 	}
@@ -133,6 +165,7 @@ a:hover, .avatar:hover * {
 		font-size: 1em;
 		font-weight: 420;
 	}
+	
 	.avatar img {
 		width: 100px;
 		height: 100px;
@@ -141,6 +174,7 @@ a:hover, .avatar:hover * {
 	.avatar .title, .avatar .summary {
 		display: none;
 	}
+	
 	.avatar .titleShort {
 		display: initial;
 	}
