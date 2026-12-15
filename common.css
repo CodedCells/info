@@ -5,6 +5,9 @@ body {
 	background: lightgray;
 	font-family: Roboto, sans-serif;
 }
+body, * {
+	color: #060900;
+}
 
 #bannerbox {
 	display: flex;
@@ -88,6 +91,7 @@ body {
 	font-weight: 100;
 	font-size: 1.5em;
 	font-style: italic;
+	transition: color 0.25s ease;
 }
 
 .avatar img {
@@ -95,6 +99,15 @@ body {
 	border-radius: 25%;
 	width: 150px;
 	height: 150px;
+	filter: drop-shadow(0 0 4px #000);
+	transition: filter 0.25s ease;
+}
+
+.avatar:hover img {
+	filter: drop-shadow(0 0 4px #6969ff);
+}
+a:hover, .avatar:hover * {
+	color: #6969ff;
 }
 
 .listedzone .avatar img {
@@ -104,9 +117,11 @@ body {
 }
 
 @media (prefers-color-scheme: dark) {
-body, * {
-	background-color: #000;
-	color: lightgray;
+	body {
+		background-color: #000;
+	}
+	body, * {
+		color: lightgray;
 	}
 }
 
