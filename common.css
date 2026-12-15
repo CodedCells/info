@@ -10,6 +10,7 @@ body, * {
 }
 
 #bannerbox {
+	user-select: none;
 	display: flex;
 	max-height: 20em;
 	overflow: hidden;
@@ -95,6 +96,7 @@ body, * {
 }
 
 .avatar img {
+	user-select: none;
 	display: block;
 	border-radius: 25%;
 	width: 150px;
