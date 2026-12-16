@@ -102,8 +102,9 @@ body, * {
 }
 
 .listedzone .avatar {
-	display: block;
+	flex-direction: row;
 	align-items: center;
+	gap: 0.5em;
 }
 
 .avatar .titleShort {
@@ -173,5 +174,34 @@ a:hover, .avatar:hover * {
 	
 	.avatar .titleShort {
 		display: initial;
+	}
+}
+
+@media screen and (max-width: 500px) {
+	.avatarzone, .listedzone {
+		flex-flow: column;
+		align-items: normal;
+		margin-left: 3em;
+		gap: 1em;
+	}
+	.avatar {
+		gap: 10px;
+		flex-flow: row wrap;
+		align-items: center;
+	}
+	
+	.avatar img {
+		display: inline-block;
+		width: 50px;
+		height: 50px;
+		Vertical-align: middle;
+	}
+	
+	.avatar .title, .avatar .summary {
+		display: initial;
+	}
+	
+	.avatar .titleShort {
+		display: none;
 	}
 }
