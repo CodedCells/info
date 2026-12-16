@@ -17,9 +17,7 @@
 	<body>
 <div id="bodycol">
 <div id="bannerbox">
-<div class="fuckcssblurring">
-<img id="bannerimage" width="1920" height="1080" src="/info/assets/banner.webp" title="CodedCells" alt="CodedCells" >
-</div>
+<img id="bannerimage" width="1920" height="540" src="/info/assets/fexerarcamagicalrope.webp" title="CodedCells" alt="CodedCells" >
 </div>
 <div class="textzone pretty-sections">
 <h1>Welcome to my site!</h1>
@@ -136,29 +134,4 @@
 </div>
 </div>
 </body>
-<script>
-const hqImage = document.getElementById("bannerimage");
-const box = hqImage.parentElement;
-const start = performance.now();
-
-function showHighQuality(instant) {
-	if (instant) {
-		hqImage.style.transition = "none";
-		box.style.transition = "none";
-	}
-	hqImage.style.opacity = "1";
-	box.style.filter = "blur(0)";
-	clearTimeout(webFuckUp);
-}
-
-const webFuckUp = setTimeout(() => showHighQuality(false), 5000);
-
-if (hqImage.complete && hqImage.naturalWidth !== 0) {// loaded, no fade
-	showHighQuality(true);
-} else {
-	hqImage.addEventListener("load", () => {// cached, no fade
-		showHighQuality(performance.now() - start < 100);
-	}, { once: true });
-}
-</script>
 </html>
