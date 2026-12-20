@@ -127,6 +127,10 @@ body, * {
 	z-index: 1;
 }
 
+.avatar .summary::before {
+	display: none;
+}
+
 .avatar img {
 	user-select: none;
 	display: block;
@@ -138,11 +142,11 @@ body, * {
 }
 
 .avatar:hover img {
-	filter: drop-shadow(0 0 4px #6969ff);
+	filter: drop-shadow(0 0 4px #BC71B1);
 }
 
 a:hover, .avatar:hover * {
-	color: #6969ff;
+	color: #BC71B1;
 }
 
 .listedzone .avatar img {
@@ -172,7 +176,11 @@ a:hover, .avatar:hover * {
 		height: 100px;
 	}
 	
-	.avatar .title, .avatar .summary {
+	.avatar .title {
+		display: none;
+	}
+	
+	.avatar .summary {
 		display: none;
 	}
 	
@@ -202,6 +210,10 @@ a:hover, .avatar:hover * {
 	}
 	
 	.avatar .title, .avatar .summary {
+		display: initial;
+	}
+	
+	.avatar .summary::before {
 		display: initial;
 	}
 	
