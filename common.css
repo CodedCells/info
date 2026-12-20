@@ -4,10 +4,16 @@
 
 body {
 	margin: 0 0 4em 0;
+	font-family: Roboto, sans-serif;
+}
+
+body::before {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: -1;
 	background: #DD8D40;
 	background: linear-gradient(11deg, rgba(221, 141, 64, 1) 23%, rgba(230, 175, 64, 1) 89%);
-	background-attachment: fixed;
-	font-family: Roboto, sans-serif;
 }
 
 body, * {
@@ -18,7 +24,8 @@ body, * {
 	max-width: 69em; /* nice */
 	min-height: max(30vh, 20em);
 	margin: 0 auto;
-	filter: drop-shadow(0 0 2em var(--confident-safe-bg));
+	position: relative;
+	isolation: isolate;
 	display: flex;
 	flex-direction: column;
 	gap: 0.69em;
@@ -28,6 +35,7 @@ body, * {
 	width: 100%;
 	overflow: hidden;
 	user-select: none;
+	box-shadow: 0 0 2em var(--confident-safe-bg);
 }
 
 #bannerbox::before {
@@ -55,6 +63,7 @@ body, * {
 
 .pretty-sections {
 	background: var(--confident-safe-bg);
+	box-shadow: 0 0 2em var(--confident-safe-bg);
 	padding-top: 1.5em;
 	padding-bottom: 1.5em;
 }
@@ -145,10 +154,6 @@ a:hover, .avatar:hover * {
 @media (prefers-color-scheme: dark) {
 	:root {
 		--confident-safe-bg: #000;
-	}
-	
-	#bodycol {
-		filter: drop-shadow(0 0 2em var(--confident-safe-bg));
 	}
 	
 	body, * {
