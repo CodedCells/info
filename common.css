@@ -3,6 +3,7 @@
 	}
 
 body {
+	background: #DD8D40;
 	margin: 0 0 4em 0;
 	font-family: Roboto, sans-serif;
 }
@@ -12,7 +13,6 @@ body::before {
 	position: fixed;
 	inset: 0;
 	z-index: -1;
-	background: #DD8D40;
 	background: linear-gradient(11deg, rgba(221, 141, 64, 1) 23%, rgba(230, 175, 64, 1) 89%);
 }
 
@@ -104,7 +104,7 @@ body, * {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	
+	gap: 0.5em;
 	text-decoration: none;
 	color: initial;
 }
